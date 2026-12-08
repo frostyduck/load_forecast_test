@@ -89,6 +89,8 @@
 
 <img width="2804" height="1474" alt="718855690-c55e397f-b110-44a2-a7fd-71dbdb7a4c88" src="https://github.com/user-attachments/assets/58899921-5dc6-49c7-a494-be358cd4822f" />
 
+
+
 Пример прогноза по Хакасии на октябрь 2026 на базе набора `K_G+solar` (желтый и зелёный - попадание в ЧСМ)
 
 | MAE | RMSE | MAPE, % | Ramp_MAE | Попадание в ЧСМ, % |
@@ -96,3 +98,6 @@
 | 15.54 | 28.15 | 0.80 | 13.67 | 59.1 |
 
 <img width="2805" height="1473" alt="csm_timeline" src="https://github.com/user-attachments/assets/46c8f14c-b78e-4bb1-88da-3c7c8152a300" />
+
+<img width="3007" height="2131" alt="csm_daily_grid" src="https://github.com/user-attachments/assets/5d88e8e9-439c-46bf-953c-a269fa988b90" />
+
