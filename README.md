@@ -89,6 +89,7 @@
 
 <img width="2804" height="1474" alt="718855690-c55e397f-b110-44a2-a7fd-71dbdb7a4c88" src="https://github.com/user-attachments/assets/58899921-5dc6-49c7-a494-be358cd4822f" />
 
+<img width="3007" height="2131" alt="csm_daily_grid" src="https://github.com/user-attachments/assets/bf34a3fc-2e76-4942-9381-5a0cf6afb353" />
 
 
 Пример прогноза по Хакасии на октябрь 2026 на базе набора `K_G+solar` (желтый и зелёный - попадание в ЧСМ)
