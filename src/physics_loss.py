@@ -331,3 +331,53 @@ class PeakFocusedCSMLoss(MAE):
             + self.lambda_ramp * loss_ramp
             + self.lambda_cap * loss_cap
         )
+
+class AsymmetricHybridCSMPhysicsLoss(HybridCSMPhysicsLoss):
+    """
+    Наследник HybridCSMPhysicsLoss с добавленным глобальным
+    асимметричным MAE (LinLin-style):
+
+        asym = alpha_under * max(y - ŷ, 0) + alpha_over * max(ŷ - y, 0)
+
+    Применяется на ВСЕХ часах (а не только top-25%, как loss_peak родителя).
+    Идея: недооценка пика приводит к дорогим закупкам на BR, поэтому
+    штраф за неё выше. lambda_asym управляет вкладом относительно
+    остальных компонент (MAE + peak + rank + ramp + cap).
+    """
+
+    def __init__(
+        self,
+        *,
+        lambda_asym: float = 0.2,
+        alpha_under: float = 2.0,
+        alpha_over: float = 1.0,
+        **parent_kwargs,
+    ):
+        super().__init__(**parent_kwargs)
+        self.lambda_asym = float(lambda_asym)
+        self.alpha_under = float(alpha_under)
+        self.alpha_over = float(alpha_over)
+        if self.alpha_under < self.alpha_over:
+            raise ValueError(
+                f"alpha_under ({self.alpha_under}) должен быть >= "
+                f"alpha_over ({self.alpha_over}): недооценка должна "
+                f"штрафоваться сильнее переоценки"
+            )
+
+    def __call__(self, y, y_hat, mask=None, y_insample=None, levels=None):
+        base = super().__call__(
+            y, y_hat, mask=mask, y_insample=y_insample, levels=levels
+        )
+
+        if y_hat.dim() > y.dim():
+            y_hat = y_hat.squeeze(-1)
+
+        err = y - y_hat
+        asym = torch.where(
+            err > 0,
+            self.alpha_under * err,       # недооценка — тяжелее
+            self.alpha_over * (-err),     # переоценка — легче
+        )
+        loss_asym = self._masked_mean(asym, mask)
+
+        return base + self.lambda_asym * loss_asym

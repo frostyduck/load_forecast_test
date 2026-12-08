@@ -21,6 +21,10 @@ if REGION == "irkutsk":
         unique_id     = "irk",
         load_data     = load_irkutsk_data,
         load_weather  = load_weather_features_irk,
+        loss_kind="hybrid",  # "hybrid" | "asymmetric"
+        best_variant="A_temp",  # переопределяет FINAL_VARIANT в train_pipeline
+        blend_mode="median",  # "median" | "weighted"
+        w_nhits=None,  # число, только если blend_mode="weighted"
     )
 
 elif REGION == "krasnoyarsk":
@@ -39,6 +43,10 @@ elif REGION == "krasnoyarsk":
         unique_id     = "kras",
         load_data     = load_krasnoyarsk_data ,
         load_weather  = load_weather_features_kr,
+        loss_kind="asymmetric",  # "hybrid" | "asymmetric"
+        best_variant="L_G+anchors",  # переопределяет FINAL_VARIANT в train_pipeline
+        blend_mode="weighted",
+        w_nhits=0.9,
     )
 
 elif REGION == "kuzbass":
@@ -59,6 +67,10 @@ elif REGION == "kuzbass":
         unique_id     = "kem",
         load_data     =  load_kemerovo_data,
         load_weather  =  load_weather_features_kem,
+        loss_kind="hybrid",  # "hybrid" | "asymmetric"
+        best_variant="K_G+solar",  # переопределяет FINAL_VARIANT в train_pipeline
+        blend_mode="median",  # "median" | "weighted"
+        w_nhits=None,  # число, только если blend_mode="weighted"
     )
 
 elif REGION == "khakasia":
@@ -79,6 +91,10 @@ elif REGION == "khakasia":
         unique_id     = "hak",
         load_data     =  load_khakasia_data,
         load_weather  =  load_weather_features_hak,
+        loss_kind="asymmetric",  # "hybrid" | "asymmetric"
+        best_variant="K_G+solar",  # переопределяет FINAL_VARIANT в train_pipeline
+        blend_mode="weighted",
+        w_nhits=0.1,
     )
 
 
